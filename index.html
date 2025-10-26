@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World's Funniest Jokes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1a1a1a, #333);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+      transition: background 0.3s ease-in-out;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #ffeb3b;
+      text-shadow: 2px 2px 8px #000;
+    }
+    .joke-box {
+      background: #222;
+      border-radius: 15px;
+      padding: 25px;
+      margin: 20px 0;
+      width: 80%;
+      max-width: 600px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      transition: 0.3s;
+      position: relative;
+    }
+    .joke-box:hover {
+      transform: scale(1.02);
+      background: #2c2c2c;
+    }
+    button {
+      background: #ffeb3b;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: 0.2s;
+      color: #000;
+    }
+    button:hover {
+      background: #fdd835;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 0.9em;
+      color: #ccc;
+    }
+    .reaction {
+      font-size: 2em;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+    .reaction.show {
+      opacity: 1;
+    }
+    .copy-btn {
+      background: #4caf50;
+      margin-left: 10px;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>😂 Funniest Jokes in the World 😂</h1>  <div id="joke" class="joke-box">Click the button to laugh!</div>
+  <div class="reaction" id="reaction">🤣</div>  <div>
+    <button onclick="newJoke()">Tell Me a Joke</button>
+    <button class="copy-btn" onclick="copyJoke()">Copy Joke</button>
+  </div>  <footer>Made with 🤣 by the Internet's Funniest Minds</footer>  <script>
+    const jokes = [
+      "Why don’t scientists trust atoms? Because they make up everything!",
+      "I told my wife she was drawing her eyebrows too high. She looked surprised!",
+      "Parallel lines have so much in common. It’s a shame they’ll never meet.",
+      "I asked my dog what’s two minus two. He said nothing.",
+      "What do you call fake spaghetti? An impasta!",
+      "I would tell you a construction joke, but I’m still working on it.",
+      "I told my computer I needed a break, and it said: ‘You seem stressed. Want to update now?’",
+      "What did the ocean say to the beach? Nothing, it just waved.",
+      "Why did the scarecrow win an award? Because he was outstanding in his field!",
+      "Why don’t skeletons fight each other? They don’t have the guts."
+    ];
+
+    function newJoke() {
+      const randomIndex = Math.floor(Math.random() * jokes.length);
+      const jokeText = jokes[randomIndex];
+      document.getElementById('joke').textContent = jokeText;
+      const reaction = document.getElementById('reaction');
+      reaction.classList.add('show');
+      setTimeout(() => reaction.classList.remove('show'), 1000);
+    }
+
+    function copyJoke() {
+      const jokeText = document.getElementById('joke').textContent;
+      navigator.clipboard.writeText(jokeText);
+      alert('Joke copied to clipboard!');
+    }
+  </script></body>
+</html>
